@@ -1,4 +1,4 @@
-# subway_time | TIME PART: 시간대 기준 만들기
+# subway_time|TIME PART: 시간대 기준 만들기
 
 ## 프로젝트 개요
 
@@ -110,7 +110,7 @@ subway_time 기본 데이터셋
 
 시간별 승하차량은 상권 이동 분석 목적에 맞춰 다음 네 개 구간으로 나눕니다.
 
-| time_period | 시간 범위 | 집계 대상 Raw Data 컬럼 | 해석 |
+| time_period | 시간 범위 | 집계 대상 Raw Data 컬럼 | 해석 예시 |
 | ----------- | --------- | ----------------------- | ---- |
 | `아침출근` | 6:00부터 9:00까지 | `06시-07시`부터 `08시-09시`까지 | 출근·등교 중심 이동 |
 | `낮` | 9:00부터 18:00까지 | `09시-10시`부터 `17시-18시`까지 | 업무·관광·일상 소비 이동 |
@@ -158,7 +158,7 @@ Raw Data의 `23시-24시` 승하차량은 21:00부터 24:00까지의 `밤` 구�
 | ---------------- | -------------- | ---: | ----: | --------- | ------------ | ----------- | ---------- | -------- | ------------: | -------------: | ---------------: |
 | 2015-01-01 | 2015-01-31 | 2015 | 1 | 2호선 | 홍대입구역 | 아침출근 | 06:00:00 | 09:00:00 | 234,421 | 192,374 | 426,795 |
 
-Raw Sample 428행마다 네 개의 `time_period` 행이 생성되므로 Processed Sample은 총 1,712행입니다.
+Raw Sample 428행 각각이 네 개의 `time_period` 행으로 변환되므로, Processed Sample은 428행 × 4개 시간대 = 총 1,712행입니다.
 
 ## 실제 상권 이동 분석용 `subway_time`
 
@@ -211,7 +211,7 @@ pip install -r requirements.txt
 python src/preprocess_subway_time.py
 ```
 
-코드는 `data/sample/raw_subway_time_sample.csv`를 입력으로 사용합니다. 실행 결과는 UTF-8 with BOM(`utf-8-sig`) CSV로 다음 경로에 저장됩니다.
+코드는 `data/sample/raw_subway_time_sample.csv`를 입력으로 사용합니다. 실행 결과는 UTF-8 with BOM (`utf-8-sig`) CSV로 다음 경로에 저장됩니다.
 
 ```text
 data/sample/processed_subway_time_sample.csv
